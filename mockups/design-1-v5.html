@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>IKEA Furniture Assembly in New York | Mike's Furniture Assembly</title>
+<meta name="description" content="Looking for furniture assembly near you? Mike assembles IKEA and other flat-pack furniture at your home in New York. Call for a free quote or book a time online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800;900&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--spruce:#143f35;--tomato:#ff6a4d;--ink:#11261f;--soft:#4a6058;--mist:#f1f5f2;--line:#c5d3cb;--gap:clamp(88px,12vw,160px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 1.125rem/1.6 "Red Hat Text",sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3,.brand,.names{font-family:"Red Hat Display",sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(2.7rem,5.4vw,4.75rem);font-weight:900}
+h2{font-size:clamp(2rem,3.8vw,3rem)}
+h3{font-size:1.375rem;letter-spacing:-.015em}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 48px);margin-inline:auto}
+section{scroll-margin-top:0}
+.sec{padding-block:var(--gap)}
+.mist{background:var(--mist)}
+.split{display:grid;grid-template-columns:1fr 1.25fr;gap:40px 80px;align-items:start}
+.lead{color:var(--soft);max-width:44ch;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:8px;border:1.5px solid transparent;font:600 1.0625rem "Red Hat Text",sans-serif;text-decoration:none;cursor:pointer}
+.main{background:var(--tomato);color:#1d0b05}.main:hover{background:#ff8268}
+.line{border-color:#ffffff70;padding-inline:20px}.line:hover{border-color:#fff}
+.dark{background:var(--spruce);color:#fff}.dark:hover{background:#1f5648}
+:focus-visible{outline:3px solid var(--tomato);outline-offset:3px}
+
+/* Scene: hero, then the dresser builds itself while short captions change */
+.scene{background:var(--spruce);color:#fff}
+.head{display:flex;justify-content:space-between;align-items:center;height:80px;position:relative;z-index:2}
+.brand{font-size:1.2rem;text-decoration:none}
+.head .tel{font-weight:600;text-decoration:none}.head .tel:hover{text-decoration:underline;text-underline-offset:5px}
+.track{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:56px}
+.intro{grid-column:1;min-height:calc(100svh - 80px);display:flex;flex-direction:column;justify-content:center;padding-bottom:80px}
+.intro p{font-size:1.25rem;max-width:34ch;margin:22px 0 34px;color:#dbe8e2}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.stage{grid-column:2;grid-row:1/3;position:sticky;top:0;height:100svh;margin-top:-80px;pointer-events:none}
+.stage canvas,.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage canvas{display:none}.live canvas{display:block}.live svg{display:none}
+.stage svg{padding:14%}
+.build{grid-column:1;height:310svh}
+.caps{list-style:none;padding:0;position:sticky;top:0;height:100svh}
+.caps li{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(14px);transition:opacity .3s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.caps li.on{opacity:1;transform:none}
+.caps h2{font-size:clamp(1.9rem,4vw,3.25rem)}
+.caps p{color:#dbe8e2;font-size:1.25rem;margin-top:14px;max-width:34ch;text-wrap:pretty}
+
+.names{list-style:none;padding:0;font-size:clamp(1.45rem,2.5vw,2rem);line-height:1.2;display:grid;gap:18px}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:48px}
+.steps p{color:var(--soft);margin-top:10px;max-width:30ch}
+.price .btn{margin-top:30px}
+.photos{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:16px;margin-top:44px}
+.ph{background:#dde6e0;border-radius:8px;height:340px;display:flex;align-items:flex-end;padding:16px 18px;font-weight:500;color:#2c4a3f}
+.about .ph{height:380px;max-width:320px}.about .split{align-items:center}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:22px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;line-height:1;font-weight:400}details[open] summary::after{content:"\2212"}
+details p{padding-bottom:24px;color:var(--soft);max-width:54ch}
+
+form{display:grid;gap:22px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px}
+label{font-weight:600;display:block}
+label small{font-weight:400;font-size:1rem;color:var(--soft)}
+.in,textarea{margin-top:8px;width:100%;font:400 1.125rem "Red Hat Text",sans-serif;padding:14px 16px;border:1.5px solid #7b9187;border-radius:8px;background:#fff;color:var(--ink);resize:vertical;display:block}
+.phone{display:flex;margin-top:8px;border:1.5px solid #7b9187;border-radius:8px;background:#fff}
+.phone span{padding:14px 12px 14px 16px;border-right:1.5px solid var(--line);color:var(--soft);font-weight:500}
+.phone input{flex:1;min-width:0;border:0;background:none;font:400 1.125rem "Red Hat Text",sans-serif;padding:14px 14px;color:var(--ink);border-radius:0 8px 8px 0}
+.in,.phone{height:54px}.phone span,.phone input{padding-block:0;line-height:51px}.phone input:focus{outline:none}.phone:focus-within{outline:3px solid var(--tomato);outline-offset:3px}
+.bad{border-color:#b3261e}
+.err{color:#b3261e;font-size:1rem;margin-top:6px}.err:empty{display:none}
+.file{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.file label{border:1.5px solid #7b9187;border-radius:8px;padding:12px 20px;cursor:pointer;background:#fff}
+.file input:focus-visible+label{outline:3px solid var(--tomato);outline-offset:3px}
+.file span{color:var(--soft);overflow-wrap:anywhere}
+.done{border-left:4px solid var(--spruce);padding:4px 0 4px 16px}.done:empty{display:none}
+form .btn{justify-self:start}
+.days{display:grid;grid-template-columns:repeat(7,1fr);margin:18px 0 12px;text-align:center}
+.days span{color:var(--soft);font-size:1rem}
+.days button{font:500 1.0625rem "Red Hat Text";height:48px;width:48px;max-width:100%;margin:auto;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer;padding:0}
+.days button:hover:enabled{background:#dfe8e3}
+.days button:disabled{color:#87978f;text-decoration:line-through;cursor:default}
+.times{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 10px}
+.times button{font:500 1.0625rem "Red Hat Text";min-height:48px;padding:0 18px;border:1.5px solid #9db0a6;border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}
+.times button:disabled{border-color:var(--line);background:none;color:#87978f;text-decoration:line-through;cursor:default}
+[aria-pressed=true]{background:var(--spruce)!important;color:#fff!important}
+.note{color:var(--soft);font-size:1rem}
+footer{background:var(--spruce);color:#dbe8e2;padding:56px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.bar{display:none}
+
+@media(max-width:820px){
+ .head{height:68px}.head .tel{display:none}
+ .track,.split,.pair,.steps{grid-template-columns:minmax(0,1fr)}
+ .split{gap:36px}.steps{gap:36px}
+ .track{display:block}
+ .intro{min-height:0;padding:20px 0 0}
+ .intro p{font-size:1.125rem;margin:16px 0 24px}
+ .cta .btn{flex:1 1 40%}.cta .main{flex-basis:100%}
+ .stage{height:56svh;margin:0 -24px}
+ .build{height:240svh}
+ .caps{top:56svh;height:30svh}
+ .caps li{justify-content:flex-start;padding-top:8px}
+ .caps p{font-size:1.125rem;margin-top:8px}
+ .photos{grid-template-columns:1fr 1fr}.photos .ph{height:170px}.photos .ph:first-child{grid-column:1/-1;height:240px}
+ .about .ph{height:300px;max-width:250px}
+ form .main{width:100%}
+ footer{padding-bottom:120px}
+ .bar{position:fixed;inset:auto 0 0;z-index:9;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+ .bar a{min-height:60px;display:grid;place-items:center;text-decoration:none;font-weight:600;font-size:1rem;color:var(--spruce)}
+ .bar a:first-child{background:var(--tomato);color:#1d0b05}
+}
+/* No motion: finished dresser, captions as a plain list */
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .build,.caps{height:auto}.caps{position:static;display:grid;gap:36px;padding-bottom:96px}
+ .caps li{position:static;opacity:1;transform:none;transition:none;padding:0}
+}
+@media(prefers-reduced-motion:reduce) and (max-width:820px){.stage{position:relative;height:44svh}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Mike's Furniture Assembly","telephone":"+12125550147","address":{"@type":"PostalAddress","addressLocality":"New York","addressRegion":"NY","addressCountry":"US"},"areaServed":["Manhattan","Brooklyn","Queens"]}</script>
+</head>
+<body>
+<main>
+<div class="scene"><div class="wrap">
+  <header class="head"><a class="brand" href="#">Mike's Furniture Assembly</a><a class="tel" href="tel:+12125550147">(212) 555-0147</a></header>
+  <div class="track">
+    <section class="intro">
+      <h1>IKEA furniture assembly in New York</h1>
+      <p>You have the boxes. Mike builds what's inside, at your home.</p>
+      <div class="cta"><a class="btn main" href="tel:+12125550147">Call (212) 555-0147</a><a class="btn line" href="https://wa.me/12125550147">WhatsApp</a><a class="btn line" href="#book">Book a date</a></div>
+    </section>
+    <div class="stage" id="stage" role="img" aria-label="A flat-pack carton opens and its parts become a wooden dresser with three drawers"><svg viewBox="-92 -92 184 184" stroke="#143f35" stroke-width=".7" stroke-linejoin="round" aria-hidden="true"><path d="M-38.2,16.6L70.9,47.6L38.2,69.7L-70.9,38.7Z" fill="rgba(4,24,18,.28)" stroke="none"/><path d="M-62.8,37.3L-59.5,38.2L-59.5,-48.1L-62.8,-49.0Z" fill="rgb(225,190,140)"/><path d="M-33.3,20.6L-59.5,38.2L-59.5,-48.1L-33.3,-65.7Z" fill="rgb(205,161,104)"/><path d="M-36.7,-66.7L-33.3,-65.7L-59.5,-48.1L-62.8,-49.0Z" fill="rgb(248,223,181)"/><path d="M-35.0,16.3L58.9,43.0L58.9,-37.9L-35.0,-64.6Z" fill="rgb(222,217,205)"/><path d="M60.0,42.3L58.9,43.0L58.9,-37.9L60.0,-38.6Z" fill="rgb(202,195,179)"/><path d="M-33.9,-65.3L60.0,-38.6L58.9,-37.9L-35.0,-64.6Z" fill="rgb(245,241,233)"/><path d="M-59.5,32.8L34.4,59.6L34.4,56.0L-59.5,29.2Z" fill="rgb(225,190,140)"/><path d="M58.9,43.0L34.4,59.6L34.4,56.0L58.9,39.4Z" fill="rgb(205,161,104)"/><path d="M-35.0,12.7L58.9,39.4L34.4,56.0L-59.5,29.2Z" fill="rgb(248,223,181)"/><path d="M-59.5,29.2L34.4,56.0L34.4,31.7L-59.5,5.0Z" fill="rgb(225,190,140)"/><path d="M57.3,40.5L34.4,56.0L34.4,31.7L57.3,16.3Z" fill="rgb(205,161,104)"/><path d="M-36.6,-10.5L57.3,16.3L34.4,31.7L-59.5,5.0Z" fill="rgb(248,223,181)"/><path d="M-35.4,-8.6L52.9,16.6L33.9,29.4L-54.4,4.2Z" fill="rgb(178,134,76)" stroke="none"/><path d="M-35.4,-8.6L52.9,16.6L33.9,29.4L-35.4,9.6Z" fill="rgb(214,176,118)"/><path d="M-35.4,-8.6L-54.4,4.2L-35.4,9.6Z" fill="rgb(158,114,60)"/><path d="M-35.4,-8.6L52.9,16.6L33.9,29.4L-54.4,4.2Z" fill="none"/><path d="M-24.7,20.9L-0.3,27.9L-0.3,31.0L-24.7,24.1Z" fill="rgb(20,63,53)" stroke="none"/><path d="M-59.5,3.2L34.4,29.9L34.4,5.6L-59.5,-21.1Z" fill="rgb(225,190,140)"/><path d="M57.3,14.5L34.4,29.9L34.4,5.6L57.3,-9.8Z" fill="rgb(205,161,104)"/><path d="M-36.6,-36.5L57.3,-9.8L34.4,5.6L-59.5,-21.1Z" fill="rgb(248,223,181)"/><path d="M-35.4,-34.7L52.9,-9.5L33.9,3.3L-54.4,-21.8Z" fill="rgb(178,134,76)" stroke="none"/><path d="M-35.4,-34.7L52.9,-9.5L33.9,3.3L-35.4,-16.4Z" fill="rgb(214,176,118)"/><path d="M-35.4,-34.7L-54.4,-21.8L-35.4,-16.4Z" fill="rgb(158,114,60)"/><path d="M-35.4,-34.7L52.9,-9.5L33.9,3.3L-54.4,-21.8Z" fill="none"/><path d="M-24.7,-5.1L-0.3,1.8L-0.3,5.0L-24.7,-2.0Z" fill="rgb(20,63,53)" stroke="none"/><path d="M-59.5,-22.9L34.4,3.9L34.4,-20.4L-59.5,-47.2Z" fill="rgb(225,190,140)"/><path d="M57.3,-11.6L34.4,3.9L34.4,-20.4L57.3,-35.9Z" fill="rgb(205,161,104)"/><path d="M-36.6,-62.6L57.3,-35.9L34.4,-20.4L-59.5,-47.2Z" fill="rgb(248,223,181)"/><path d="M-35.4,-60.7L52.9,-35.6L33.9,-22.8L-54.4,-47.9Z" fill="rgb(178,134,76)" stroke="none"/><path d="M-35.4,-60.7L52.9,-35.6L33.9,-22.8L-35.4,-42.5Z" fill="rgb(214,176,118)"/><path d="M-35.4,-60.7L-54.4,-47.9L-35.4,-42.5Z" fill="rgb(158,114,60)"/><path d="M-35.4,-60.7L52.9,-35.6L33.9,-22.8L-54.4,-47.9Z" fill="none"/><path d="M-24.7,-31.2L-0.3,-24.2L-0.3,-21.1L-24.7,-28.0Z" fill="rgb(20,63,53)" stroke="none"/><path d="M34.4,65.0L37.8,65.9L37.8,-20.4L34.4,-21.3Z" fill="rgb(225,190,140)"/><path d="M63.9,48.3L37.8,65.9L37.8,-20.4L63.9,-38.0Z" fill="rgb(205,161,104)"/><path d="M60.6,-39.0L63.9,-38.0L37.8,-20.4L34.4,-21.3Z" fill="rgb(248,223,181)"/><path d="M-63.9,-48.3L36.7,-19.6L36.7,-23.2L-63.9,-51.9Z" fill="rgb(225,190,140)"/><path d="M63.9,-38.0L36.7,-19.6L36.7,-23.2L63.9,-41.6Z" fill="rgb(205,161,104)"/><path d="M-36.7,-70.3L63.9,-41.6L36.7,-23.2L-63.9,-51.9Z" fill="rgb(248,223,181)"/></svg><canvas id="cv"></canvas></div>
+    <section class="build" id="build" aria-label="How it works"><ol class="caps" id="caps">
+      <li><h2>1. Tell Mike what you bought</h2><p>Call, text or send the short form. A photo of the boxes is enough.</p></li>
+      <li><h2>2. Pick a day</h2><p>Choose a time that suits you. Mike calls to confirm it.</p></li>
+      <li><h2>3. He builds it</h2><p>At your home, and right where you want it.</p></li>
+    </ol></section>
+  </div>
+</div></div>
+<script>
+/* A tiny 3D scene: solid boxes, one light, orthographic camera.
+   frame(T, emit) works anywhere, so the same code draws the live canvas
+   and the still picture used without motion or without JavaScript. */
+const Scene = (() => {
+  const RAD = Math.PI / 180, clamp = v => Math.min(1, Math.max(0, v)), lerp = (a, b, t) => a + (b - a) * t;
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  const io = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const out = t => 1 - Math.pow(1 - t, 3);
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const keys = (t, k) => { let i = 1; while (i < k.length - 1 && t > k[i][0]) i++; const [a, x] = k[i - 1], [b, y] = k[i], u = seg(t, a, b); return lerp(x, y, u * u * (3 - 2 * u)); };
+  const MAT = { // shade side, lit side
+    birch: [[178, 122, 56], [255, 234, 194]], pale: [[176, 166, 146], [252, 249, 242]],
+    carton: [[122, 82, 46], [214, 164, 110]], screw: [[196, 58, 29], [255, 138, 112]] };
+  const L = [.26, .52, .81];
+  const tone = (m, n) => { const u = clamp(.08 + 1.02 * Math.max(0, dot(n, L))), [a, b] = MAT[m]; return `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], u))).join()})`; };
+  const AX = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+  const turn = (axis, deg) => { if (!deg) return AX; const c = Math.cos(deg * RAD), s = Math.sin(deg * RAD); return axis === 'x' ? [[1, 0, 0], [0, c, s], [0, -s, c]] : [[c, 0, -s], [0, 1, 0], [s, 0, c]]; };
+  const slab = (x, y, z, w, d, h, mat) => ({ c: [x + w / 2, y + d / 2, z + h / 2], h: [w / 2, d / 2, h / 2], m: AX, mat });
+
+  // Boards and drawers: finished position, how they lie in the carton, where they float, when they move
+  const B = (x, y, z, w, d, h, mat, o) => ({ ...slab(x, y, z, w, d, h, mat), ...o });
+  const parts = [
+    B(0, 0, 96, 120, 50, 4, 'birch', { sz: 38.5, off: [0, 0, 46], go: .05, join: [.71, .78] }),
+    B(116, 0, 0, 4, 48, 96, 'birch', { sz: 33.5, ax: 'y', deg: 90, off: [58, 0, 0], go: .1, join: [.45, .55] }),
+    B(0, 0, 0, 4, 48, 96, 'birch', { sz: 28.5, ax: 'y', deg: -90, off: [-58, 0, 0], go: .13, join: [.43, .53] }),
+    B(4, 3, 6, 112, 45, 4, 'birch', { sz: 23.5, off: [0, 0, -26], go: .16, join: [.4, .5] }),
+    B(4, 1, 6, 112, 2, 90, 'pale', { sz: 19, ax: 'x', deg: 90, off: [0, -66, 0], go: .18, join: [.64, .71] }),
+    B(4, 6, 68, 112, 42, 27, 'birch', { sz: 14, flat: 1, off: [0, 46, 0], go: .2, join: [.88, .94], mouth: 1 }),
+    B(4, 6, 39, 112, 42, 27, 'birch', { sz: 9.5, flat: 1, off: [0, 76, 0], go: .22, join: [.83, .89], mouth: 1 }),
+    B(4, 6, 10, 112, 42, 27, 'birch', { sz: 5, flat: 1, off: [0, 106, 0], go: .24, join: [.78, .84], mouth: 1 })];
+
+  const solids = T => {
+    const list = [], lift = 58 * (1 - io(seg(T, .35, .45))) + 2.5 * (1 - io(seg(T, .93, .98)));
+    for (const p of parts) {
+      const u = seg(T, p.go, p.go + .13), up = out(u), side = io(seg(u, .2, 1)), j = 1 - io(seg(T, ...p.join));
+      const c = [lerp(60, p.c[0] + p.off[0] * j, side), lerp(25, p.c[1] + p.off[1] * j, side), lerp(p.sz, p.c[2] + p.off[2] * j + lift, up)];
+      const k = p.flat ? lerp(.13, 1, side) : 1;
+      list.push({ c, h: [p.h[0], p.h[1], p.h[2] * k], m: turn(p.ax, (p.deg || 0) * (1 - side)), mat: p.mat, mouth: p.mouth });
+    }
+    // the carton opens, empties, flattens into a mat, then is cleared away
+    const s = 1 - io(seg(T, .92, .985));
+    if (s > .36) {
+      const H = lerp(42, 2, io(seg(T, .35, .44))), a = 122 * io(seg(T, 0, .1)) + 58 * io(seg(T, .28, .38)), w = 65 * s, d = 48 * s, X = 60, Y = 25;
+      list.push(slab(X - w, Y - d, 0, 2 * w, 2 * d, 2, 'carton'));
+      if (H > 2.4) list.push(slab(X - w, Y - d, 2, 2, 2 * d, H - 2, 'carton'), slab(X + w - 2, Y - d, 2, 2, 2 * d, H - 2, 'carton'), slab(X - w + 2, Y - d, 2, 2 * w - 4, 2, H - 2, 'carton'), slab(X - w + 2, Y + d - 2, 2, 2 * w - 4, 2, H - 2, 'carton'));
+      const f = 23.8 * s;
+      for (const [y0, g] of [[Y - d, a], [Y + d, 180 - a]]) { const m = turn('x', g); list.push({ c: [X, y0 + m[1][1] * f, H + 1 + m[1][2] * f], h: [w, f, .8], m, mat: 'carton' }); }
+    }
+    // screws turn into the side panel
+    [[8, 0], [40, .012], [8, .024], [40, .036]].forEach(([y, w], i) => {
+      const near = out(seg(T, .52 + w, .565 + w)), drive = seg(T, .565 + w, .605 + w); if (near <= 0 || drive >= 1) return;
+      const len = 15 * (1 - drive), x = 120 + 46 * (1 - near), z = (i < 2 ? 8 : 88) + lift, m = turn('x', 560 * drive);
+      list.push({ c: [x + len / 2, y, z], h: [len / 2, 1.2, 1.2], m, mat: 'screw' }, { c: [x + len + 1.2, y, z], h: [1.2, 3.4, 3.4], m, mat: 'screw' });
+    });
+    return list;
+  };
+
+  const camera = T => ({ yaw: lerp(64, 33, seg(T, 0, 1)) * RAD, pitch: lerp(33, 26, T) * RAD,
+    span: keys(T, [[0, 215], [.1, 256], [.2, 330], [.32, 322], [.45, 290], [.64, 262], [.8, 250], [1, 184]]),
+    at: [60, keys(T, [[.1, 25], [.36, 40], [.76, 46], [.95, 25]]), keys(T, [[0, 26], [.1, 52], [.2, 84], [.32, 92], [.45, 50], [1, 48]])] });
+
+  const clip = (poly, hull) => { // keep the part of poly inside a convex hull
+    const sgn = Math.sign(hull.reduce((s, p, i) => { const q = hull[(i + 1) % hull.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0));
+    hull.forEach((a, i) => { const b = hull[(i + 1) % hull.length], side = p => sgn * ((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])), r = [];
+      poly.forEach((p, k) => { const q = poly[(k + 1) % poly.length], s = side(p), t = side(q); if (s >= 0) r.push(p); if (s * t < 0) { const u = s / (s - t); r.push([lerp(p[0], q[0], u), lerp(p[1], q[1], u)]); } }); poly = r; });
+    return poly;
+  };
+
+  const frame = (T, emit) => {
+    const cam = camera(T), ct = Math.cos(cam.yaw), st = Math.sin(cam.yaw), cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+    const view = [st * cp, ct * cp, sp];
+    const flat = p => { const x = p[0] - cam.at[0], y = p[1] - cam.at[1], z = p[2] - cam.at[2]; return [x * ct - y * st, (x * st + y * ct) * sp - z * cp]; };
+    const at = (s, a, b, c) => flat([0, 1, 2].map(i => s.c[i] + s.m[0][i] * s.h[0] * a + s.m[1][i] * s.h[1] * b + s.m[2][i] * s.h[2] * c));
+    // soft footprint on the floor
+    const g = io(seg(T, .02, .1)), e = 5; emit([[-e, -e], [120 + e, -e], [120 + e, 50 + e], [-e, 50 + e]].map(([x, y]) => flat([x, y, 0])), 'rgba(4,24,18,.28)', false);
+    const all = solids(T);
+    for (const s of all) { const p = [[-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1], [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]].map(k => at(s, ...k)), xs = p.map(q => q[0]), ys = p.map(q => q[1]); s.b = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]; s.before = []; }
+    // for every overlapping pair, find a plane between them and draw the far one first
+    const reach = (s, n) => Math.abs(dot(s.m[0], n)) * s.h[0] + Math.abs(dot(s.m[1], n)) * s.h[1] + Math.abs(dot(s.m[2], n)) * s.h[2];
+    for (let i = 0; i < all.length; i++) for (let k = i + 1; k < all.length; k++) {
+      const a = all[i], b = all[k]; if (a.b[1] < b.b[0] || b.b[1] < a.b[0] || a.b[3] < b.b[2] || b.b[3] < a.b[2]) continue;
+      const d = [b.c[0] - a.c[0], b.c[1] - a.c[1], b.c[2] - a.c[2]]; let best = -.05, front = dot(d, view) > 0;
+      for (const n of a.m === AX && b.m === AX ? AX : [...a.m, ...b.m]) { const v = dot(n, view), gap = Math.abs(dot(d, n)) - reach(a, n) - reach(b, n); if (Math.abs(v) > .02 && gap > best) { best = gap; front = dot(d, n) * v > 0; } }
+      front ? b.before.push(a) : a.before.push(b);
+    }
+    const seen = new Set(), face = (s, n, q, fill) => { if (dot(n, view) > .001) emit(q.map(k => at(s, ...k)), fill || tone(s.mat, n), true); };
+    const paint = s => {
+      if (seen.has(s)) return; seen.add(s); s.before.forEach(paint);
+      const [x, y, z] = s.m, neg = n => n.map(v => -v);
+      face(s, y, [[-1, 1, -1], [1, 1, -1], [1, 1, 1], [-1, 1, 1]]); face(s, neg(y), [[-1, -1, -1], [1, -1, -1], [1, -1, 1], [-1, -1, 1]]);
+      face(s, x, [[1, -1, -1], [1, 1, -1], [1, 1, 1], [1, -1, 1]]); face(s, neg(x), [[-1, -1, -1], [-1, 1, -1], [-1, 1, 1], [-1, -1, 1]]);
+      face(s, z, [[-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]]); face(s, neg(z), [[-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1]]);
+      if (s.mouth) {
+        const [l, r, k, f] = [-.94, .94, -.86, .8], hull = [[l, k, 1], [r, k, 1], [r, f, 1], [l, f, 1]].map(p => at(s, ...p));
+        emit(hull, 'rgb(178,134,76)', false);
+        emit(clip([[l, k, 1], [r, k, 1], [r, k, -.8], [l, k, -.8]].map(p => at(s, ...p)), hull), 'rgb(214,176,118)', true);
+        emit(clip([[l, k, 1], [l, f, 1], [l, f, -.8], [l, k, -.8]].map(p => at(s, ...p)), hull), 'rgb(158,114,60)', true);
+        emit(hull, null, true);
+        emit([[-.26, 1, .5], [.26, 1, .5], [.26, 1, .24], [-.26, 1, .24]].map(p => at(s, ...p)), 'rgb(20,63,53)', false);
+      }
+    };
+    all.forEach(paint);
+  };
+  return { frame, span: T => camera(T).span };
+})();
+
+(() => {
+  const $ = id => document.getElementById(id), stage = $('stage'), cv = $('cv'), g = cv.getContext('2d'), caps = $('caps'), lis = [...caps.children], build = $('build');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const START = .1, MARKS = [.17, .42, .8, 1]; // scene time at which each caption takes over
+  let s0 = 1, s1 = 2, now = 0, raf = 0, prev = 0, W = 0, H = 0, dpr = 1, shown = -1;
+  const goal = () => {
+    const y = scrollY; if (y <= s0) return START + (MARKS[0] - START) * Math.max(0, y / s0);
+    const f = Math.min(2.999, (y - s0) / (s1 - s0) * 3), i = Math.floor(f), u = f - i;
+    return MARKS[i] + (MARKS[i + 1] - MARKS[i]) * Math.min(1, u / (i === 2 ? .5 : .94)); // short rest after each step
+  };
+  const draw = T => {
+    const k = Math.min(W, H * .95) / Scene.span(T);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); g.translate(W / 2, H / 2); g.lineJoin = 'round'; g.lineWidth = Math.max(1, k * .62); g.strokeStyle = '#143f35';
+    Scene.frame(T, (pts, fill, line) => { if (pts.length < 3) return; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0] * k, p[1] * k) : g.moveTo(p[0] * k, p[1] * k)); g.closePath(); if (fill) { g.fillStyle = fill; g.fill(); } if (line) g.stroke(); });
+    let i = 0; while (i < 2 && T >= MARKS[i + 1] - .004) i++;
+    if (i !== shown) { shown = i; lis.forEach((l, k) => l.classList.toggle('on', k === i)); }
+  };
+  const tick = t => {
+    const to = goal(), dt = Math.min(50, Math.max(0, t - prev)); prev = t;
+    now += (to - now) * (1 - Math.exp(-dt / (now < START ? 420 : 100))); if (now < START && scrollY < 5) now = Math.min(START, now + dt / 14000);
+    if (Math.abs(to - now) < .0003) now = to; draw(now); raf = now === to ? 0 : requestAnimationFrame(tick);
+  };
+  const wake = () => { if (!raf && !calm.matches && now !== goal()) { prev = performance.now(); raf = requestAnimationFrame(tick); } };
+  const measure = () => {
+    if (calm.matches) return;
+    const r = stage.getBoundingClientRect(), w = r.width, h = r.height, d = Math.min(2, devicePixelRatio || 1);
+    if (w !== W || h !== H || d !== dpr) { W = w; H = h; dpr = d; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); draw(now); }
+    s0 = Math.max(1, build.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(caps).top)); s1 = s0 + build.offsetHeight - caps.offsetHeight; wake();
+  };
+  const mode = () => { cancelAnimationFrame(raf); raf = 0; stage.classList.toggle('live', !calm.matches); shown = -1; W = 0; measure(); };
+  mode(); if (scrollY > 5) { now = goal(); draw(now); }
+  calm.addEventListener('change', mode); addEventListener('scroll', wake, { passive: true }); new ResizeObserver(measure).observe(document.querySelector('.track'));
+})();
+</script>
+
+<section class="sec" id="services"><div class="wrap split">
+  <div><h2>What Mike assembles</h2><p class="lead">Mostly IKEA, and any other flat-pack with instructions.</p></div>
+  <ul class="names"><li>IKEA wardrobes</li><li>Beds</li><li>Dressers</li><li>Tables and chairs</li><li>Desks</li><li>Shelving</li><li>Other brands</li><li>Disassembly and reassembly</li></ul>
+</div></section>
+
+<section class="sec mist price" id="pricing"><div class="wrap split">
+  <h2>Every quote is free</h2>
+  <div><p style="max-width:44ch;font-size:1.25rem">The price depends on the furniture, so send the list first. There's nothing to pay for a quote.</p><a class="btn dark" href="#quote">Get a free quote</a></div>
+</div></section>
+
+<section class="sec" id="photos"><div class="wrap">
+  <h2>Recent work</h2>
+  <div class="photos"><div class="ph">Sample photo</div><div class="ph">Sample photo</div><div class="ph">Sample photo</div></div>
+</div></section>
+
+<section class="about" style="padding-bottom:var(--gap)"><div class="wrap split">
+  <div class="ph">Sample photo</div>
+  <div><h2>You deal with Mike, start to finish</h2><p class="lead">Mike works independently. The person who answers your call is the person who builds your furniture.</p></div>
+</div></section>
+
+<section class="sec mist" id="faq"><div class="wrap split">
+  <div><h2>Good to know</h2><p class="lead">Service area: Manhattan, Brooklyn and Queens, New York.<br>Monday to Saturday, 8 AM to 7 PM.</p></div>
+  <div>
+    <details><summary>Do you work for IKEA?</summary><p>No. Mike is independent and not affiliated with IKEA. You buy the furniture, Mike assembles it.</p></details>
+    <details><summary>Do you assemble other brands?</summary><p>Yes. If it comes flat-packed with instructions, send the product name or a link.</p></details>
+    <details><summary>Can you take furniture apart for a move?</summary><p>Yes. Mike can take a piece apart and put it back together at the new address.</p></details>
+  </div>
+</div></section>
+
+<section class="sec" id="quote"><div class="wrap split">
+  <div><h2>Get a free quote</h2><p class="lead">Leave your number and Mike will get back to you.</p></div>
+  <form novalidate id="quoteForm">
+    <div><label for="qn">Name</label><input class="in name" id="qn" type="text" autocomplete="name" aria-describedby="qne"><p class="err" id="qne"></p></div>
+    <div><label for="qt">Phone</label><div class="phone"><span aria-hidden="true">+1</span><input id="qt" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(___) ___-____" aria-describedby="qte"></div><p class="err" id="qte"></p></div>
+    <div><label for="w">What do you need assembled? <small>(optional)</small></label><textarea id="w" rows="2"></textarea></div>
+    <div class="file"><input id="f" type="file" accept="image/jpeg,image/png,image/webp"><label for="f">Add a photo <small>(optional)</small></label><span id="fn"></span></div>
+    <button class="btn main">Send request</button><p class="done" role="status"></p>
+  </form>
+</div></section>
+
+<section class="sec mist" id="book"><div class="wrap split">
+  <div><h2>Book a date</h2><p class="lead">Choose an open day and time. Mike will call you to confirm it.</p></div>
+  <form novalidate id="bookForm">
+    <div><h3>January 2027</h3><div class="days" id="days"></div></div>
+    <div><h3 id="picked" aria-live="polite">Thursday, January 7</h3><div class="times" id="times"></div><p class="note">Crossed-out times are taken. Sample data in this mockup.</p></div>
+    <div class="pair">
+      <div><label for="bn">Name</label><input class="in name" id="bn" type="text" autocomplete="name" aria-describedby="bne"><p class="err" id="bne"></p></div>
+      <div><label for="bt">Phone</label><div class="phone"><span aria-hidden="true">+1</span><input id="bt" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(___) ___-____" aria-describedby="bte"></div><p class="err" id="bte"></p></div>
+    </div>
+    <button class="btn main" id="bookbtn">Request January 7, 10:30 AM</button><p class="done" role="status"></p>
+  </form>
+</div></section>
+</main>
+<footer><div class="wrap"><div><strong>Mike's Furniture Assembly</strong><br>Independent service. Not affiliated with or endorsed by IKEA.</div><div><a href="tel:+12125550147">(212) 555-0147</a><br><a href="mailto:hello@example.com">hello@example.com</a><br><a href="#">Privacy policy</a></div></div></footer>
+<nav class="bar" aria-label="Quick contact"><a href="tel:+12125550147">Call</a><a href="sms:+12125550147">Text</a><a href="https://wa.me/12125550147">WhatsApp</a><a href="#book">Book</a></nav>
+
+<script>
+const $=id=>document.getElementById(id),names=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+$('days').innerHTML=['Su','Mo','Tu','We','Th','Fr','Sa'].map(d=>`<span>${d}</span>`).join('')+'<i></i>'.repeat(5)+Array.from({length:31},(_,i)=>{const n=i+1,w=(i+5)%7;return`<button type="button" data-w="${w}" ${w==0||n<4||[9,14,20].includes(n)?'disabled':''} aria-pressed="${n==7}">${n}</button>`}).join('');
+$('times').innerHTML=['8:00 AM','10:30 AM','1:00 PM','3:30 PM'].map((t,i)=>`<button type="button" ${i==2?'disabled':''} aria-pressed="${i==1}">${t}</button>`).join('');
+[$('days'),$('times')].forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));const d=$('days').querySelector('[aria-pressed=true]'),t=$('times').querySelector('[aria-pressed=true]');$('picked').textContent=`${names[d.dataset.w]}, January ${d.textContent}`;$('bookbtn').textContent=`Request January ${d.textContent}, ${t.textContent}`});
+$('f').onchange=e=>$('fn').textContent=e.target.files[0]?.name||'';
+/* phone: +1 is fixed, visitor types 10 digits */
+const digits=v=>{let d=v.replace(/\D/g,'');if(d.length>10&&d[0]=='1')d=d.slice(1);return d.slice(0,10)};
+const pretty=d=>d.length<4?d:d.length<7?`(${d.slice(0,3)}) ${d.slice(3)}`:`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`;
+document.querySelectorAll('.phone input').forEach(i=>i.oninput=()=>{const raw=i.value,all=raw.replace(/\D/g,''),d=digits(raw);let left=raw.slice(0,i.selectionStart).replace(/\D/g,'').length-(all.length>10&&all[0]=='1'?1:0);i.value=pretty(d);let p=0;while(left>0&&p<i.value.length){if(/\d/.test(i.value[p]))left--;p++}i.setSelectionRange(p,p)});
+/* Contact details typed in the quote form are copied to the booking form,
+   field by field, until the visitor edits that field in the booking form.
+   Kept in this tab only (sessionStorage), with memory as the fallback. */
+const KEY = 'contact-draft', FIELDS = { name: ['qn', 'bn'], phone: ['qt', 'bt'] };
+let memory = { quote: { name: '', phone: '' }, booking: { name: '', phone: '' }, touched: { name: false, phone: false } };
+const load = () => { try { const s = JSON.parse(sessionStorage.getItem(KEY)); if (s && s.quote && s.booking && s.touched) memory = s; } catch {} return memory; };
+const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(memory)); } catch {} };
+const setError = (el, msg) => { el.setAttribute('aria-invalid', !!msg); (el.closest('.phone') || el).classList.toggle('bad', !!msg); $(el.id + 'e').textContent = msg; };
+const syncBooking = () => {
+  const s = load();
+  for (const [field, [, bookId]] of Object.entries(FIELDS)) {
+    const el = $(bookId), value = s.touched[field] ? s.booking[field] : s.quote[field];
+    if (el.value !== value) { el.value = value; if (value) setError(el, ''); }
+  }
+};
+for (const [field, [quoteId, bookId]] of Object.entries(FIELDS)) {
+  $(quoteId).value = load().quote[field]; // survives a page refresh
+  for (const type of ['input', 'change']) {
+    $(quoteId).addEventListener(type, () => { load().quote[field] = $(quoteId).value; save(); syncBooking(); });
+    $(bookId).addEventListener(type, () => { const s = load(), v = $(bookId).value; if (type === 'change' && !s.touched[field] && v === s.quote[field]) return; s.touched[field] = true; s.booking[field] = v; save(); });
+  }
+}
+syncBooking();
+$('book').addEventListener('focusin', syncBooking);
+new IntersectionObserver(es => es.some(e => e.isIntersecting) && syncBooking()).observe($('book'));
+
+const contact = (nameId, phoneId) => { // each form validates and reads only its own fields
+  const n = $(nameId), p = $(phoneId), name = n.value.trim(), d = digits(p.value), okPhone = /^[2-9]\d\d[2-9]\d{6}$/.test(d);
+  setError(n, name ? '' : 'Enter your name.'); setError(p, okPhone ? '' : 'Enter a 10-digit US phone number.');
+  if (!name || !okPhone) { (name ? p : n).focus(); return null; }
+  return { name, phone: '+1' + d };
+};
+const report = (form, title, text, request) => { // mockup only: show what the server would receive
+  const box = form.querySelector('.done'), b = document.createElement('strong'), note = document.createElement('span');
+  b.textContent = title; note.className = 'note'; note.textContent = `Mockup, nothing was sent. This ${request.type} request would carry: ${request.name}, ${request.phone}`;
+  box.replaceChildren(b, document.createElement('br'), text, document.createElement('br'), note); form.dataset.request = JSON.stringify(request);
+};
+$('quoteForm').onsubmit = e => {
+  e.preventDefault(); const form = e.target; form.querySelector('.done').textContent = ''; const c = contact('qn', 'qt'); if (!c) return;
+  report(form, 'Request sent.', 'Mike will get back to you with a quote.', { type: 'quote', ...c, details: $('w').value.trim(), photo: $('f').files[0]?.name || null });
+};
+$('bookForm').onsubmit = e => {
+  e.preventDefault(); const form = e.target; form.querySelector('.done').textContent = ''; const c = contact('bn', 'bt'); if (!c) return;
+  const time = $('times').querySelector('[aria-pressed=true]').textContent, day = $('picked').textContent;
+  report(form, `${day}, ${time} is on hold for you.`, "Mike will call to confirm. It isn't final until he does.", { type: 'booking', ...c, day, time });
+};
+</script>
+</body>
+</html>
