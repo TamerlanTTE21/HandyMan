@@ -1,0 +1,62 @@
+---
+import config from '../../site.config.mjs';
+import { prettyPhone } from '../../shared/phone.mjs';
+import { Scene } from '../scripts/scene.js';
+
+// Still pictures from the same 3D scene: the closed box is there before the animation
+// starts, the finished dresser is for visitors who prefer no motion.
+function still(time: number, span: number) {
+  let paths = '';
+  Scene.frame(time, (points: number[][], fill: string | null, outline: boolean) => {
+    if (points.length > 2) paths += `<path d="M${points.map((p) => p.map((v) => +v.toFixed(1)).join()).join('L')}Z" fill="${fill ?? 'none'}"${outline ? '' : ' stroke="none"'}/>`;
+  });
+  const high = span / 0.95;
+  return { paths, viewBox: `${-span / 2} ${-high / 2} ${span} ${high}` };
+}
+const closed = still(0, Scene.span(0)), finished = still(1, 230);
+
+const steps = [
+  [`1. Tell ${config.owner} what you bought`, 'Call, text or send the short form. A photo of the boxes is enough.'],
+  ['2. Pick a day', `Choose a time that suits you. ${config.owner} calls to confirm it.`],
+  ['3. He builds it', 'At your home, and right where you want it.'],
+];
+---
+
+<div class="bg-spruce text-white">
+  <div class="wrap">
+    <header class="relative z-2 flex h-[68px] items-center justify-between md:h-20">
+      <a class="font-display text-[1.2rem] font-extrabold tracking-[-0.025em] no-underline" href="/">{config.name}</a>
+      <a class="hidden font-semibold underline-offset-[5px] hover:underline md:block" href={`tel:${config.phone}`}>{prettyPhone(config.phone)}</a>
+    </header>
+    <div class="track" id="track">
+      <section class="intro">
+        <h1>IKEA furniture assembly in {config.city}</h1>
+        <p class="mt-4 mb-6 max-w-[34ch] text-pale md:mt-[22px] md:mb-[34px] md:text-xl/[1.6]">You have the boxes. {config.owner} builds what's inside, at your home.</p>
+        <div class="flex flex-wrap gap-2.5">
+          <a class="btn btn-main basis-full md:basis-auto" href={`tel:${config.phone}`}>Call {prettyPhone(config.phone)}</a>
+          <a class="btn btn-line flex-1 md:flex-none" href={`https://wa.me/${config.whatsapp.replace(/\D/g, '')}`}>WhatsApp</a>
+          <a class="btn btn-line flex-1 md:flex-none" href="#book">Book a date</a>
+        </div>
+      </section>
+      <div class="stage" id="stage" role="img" aria-label="A flat-pack box opens and its parts become a wooden dresser with three drawers">
+        {[['closed', closed], ['finished', finished]].map(([name, s]: any) => (
+          <svg class={name} viewBox={s.viewBox} stroke="#143f35" stroke-width=".62" stroke-linejoin="round" aria-hidden="true" set:html={s.paths} />
+        ))}
+        <canvas></canvas>
+      </div>
+      <section class="build" id="build" aria-label="How it works">
+        <ol class="caps" id="caps">
+          {steps.map(([title, text], i) => (
+            <li class:list={{ on: i === 0 }}>
+              <h2 class="text-[clamp(1.9rem,4vw,3.25rem)]">{title}</h2>
+              <p class="mt-2 max-w-[34ch] text-pretty text-pale md:mt-3.5 md:text-xl/[1.6]">{text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </div>
+  </div>
+</div>
+<script>
+  import '../scripts/assembly.js';
+</script>

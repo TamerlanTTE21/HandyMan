@@ -1,0 +1,108 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Red Hat Display';
+  src: url('../../node_modules/@fontsource-variable/red-hat-display/files/red-hat-display-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Red Hat Text';
+  src: url('../../node_modules/@fontsource-variable/red-hat-text/files/red-hat-text-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+/* System font resized to match, so text doesn't jump when the real font arrives */
+@font-face { font-family: 'Display Fallback'; src: local('Arial Bold'), local('Arial'); size-adjust: 101%; }
+@font-face { font-family: 'Text Fallback'; src: local('Arial'); size-adjust: 99%; }
+
+@theme {
+  --color-spruce: #143f35;
+  --color-spruce-light: #1f5648;
+  --color-pale: #dbe8e2;
+  --color-tomato: #ff6a4d;
+  --color-tomato-light: #ff8268;
+  --color-ink: #11261f;
+  --color-soft: #4a6058;
+  --color-faint: #66786f;
+  --color-mist: #f1f5f2;
+  --color-photo: #dde6e0;
+  --color-edge: #7b9187;
+  --color-line: #c5d3cb;
+  --color-error: #b3261e;
+  --font-display: 'Red Hat Display', 'Display Fallback', sans-serif;
+  --font-sans: 'Red Hat Text', 'Text Fallback', sans-serif;
+  --breakpoint-md: 821px;
+  --text-h1: clamp(2.7rem, 5.4vw, 4.75rem);
+  --text-h2: clamp(2rem, 3.8vw, 3rem);
+  --spacing-section: clamp(88px, 12vw, 160px);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white font-sans text-lg/[1.6] text-ink; }
+  h1, h2, h3 { @apply font-display font-extrabold leading-[1.08] tracking-[-0.025em] text-balance; }
+  h1 { @apply text-h1 font-black; }
+  h2 { @apply text-h2; }
+  h3 { @apply text-[1.375rem] tracking-[-0.015em]; }
+  button { @apply cursor-pointer; }
+  :focus-visible { outline: 3px solid var(--color-tomato); outline-offset: 3px; }
+}
+
+@layer components {
+  .wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
+  .split { @apply grid items-start gap-9 md:grid-cols-[1fr_1.25fr] md:gap-x-20 md:gap-y-10; }
+  .lead { @apply mt-4 max-w-[44ch] text-soft; }
+  .btn { @apply inline-flex min-h-[54px] items-center justify-center rounded-lg border-[1.5px] border-transparent px-[26px] text-[1.0625rem] font-semibold no-underline; }
+  .btn-main { @apply bg-tomato text-[#1d0b05] hover:bg-tomato-light; }
+  .btn-line { @apply border-white/45 px-5 hover:border-white; }
+  .btn-dark { @apply bg-spruce text-white hover:bg-spruce-light; }
+  .btn:disabled { @apply cursor-wait opacity-60; }
+
+  .field { @apply mt-2 block h-[54px] w-full rounded-lg border-[1.5px] border-edge bg-white px-4 text-lg text-ink; }
+  textarea.field { @apply h-auto resize-y py-3.5; }
+  .phone { @apply mt-2 flex h-[54px] rounded-lg border-[1.5px] border-edge bg-white; }
+  .phone span { @apply flex items-center border-r-[1.5px] border-line pr-3 pl-4 font-medium text-soft; }
+  .phone input { @apply min-w-0 flex-1 rounded-r-lg bg-transparent px-3.5 text-lg text-ink outline-none; }
+  .phone input::placeholder { @apply text-faint opacity-100; }
+  .phone:focus-within { outline: 3px solid var(--color-tomato); outline-offset: 3px; }
+  .bad { @apply border-error; }
+  .error { @apply mt-1.5 text-base text-error empty:hidden; }
+  .status { @apply border-l-4 border-spruce py-1 pl-4 empty:hidden; }
+  .status.failed { @apply border-error; }
+  .chosen { @apply border-spruce! bg-spruce! text-white!; }
+}
+
+/* ── The scene: a dresser builds itself while three client steps change ── */
+.track { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); column-gap: 56px; }
+.intro { grid-column: 1; min-height: calc(100svh - 80px); display: flex; flex-direction: column; justify-content: center; padding-bottom: 80px; }
+.stage { grid-column: 2; grid-row: 1 / 3; position: sticky; top: 0; height: 100svh; margin-top: -80px; pointer-events: none; }
+.stage svg, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage canvas, .stage .finished, .stage.live .closed { display: none; }
+.stage.live canvas { display: block; }
+.build { grid-column: 1; height: 310svh; }
+.caps { position: sticky; top: 0; height: 100svh; }
+.caps li { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; opacity: 0; transform: translateY(14px); transition: opacity 0.3s, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.caps li.on { opacity: 1; transform: none; }
+
+@media (width < 821px) {
+  .track { display: block; }
+  .intro { min-height: 0; padding: 20px 0 0; }
+  .stage { height: 56svh; margin: 0 -24px; }
+  .build { height: 240svh; }
+  .caps { top: 56svh; height: 30svh; }
+  .caps li { justify-content: flex-start; padding-top: 8px; }
+}
+
+/* No motion: the finished dresser, and the three steps as a plain list */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .stage .closed { display: none; }
+  .stage .finished { display: block; }
+  .build, .caps { height: auto; }
+  .caps { position: static; display: grid; gap: 36px; padding-bottom: 96px; }
+  .caps li { position: static; opacity: 1; transform: none; transition: none; padding: 0; }
+}
+@media (prefers-reduced-motion: reduce) and (width < 821px) {
+  .stage { position: relative; height: 44svh; }
+}

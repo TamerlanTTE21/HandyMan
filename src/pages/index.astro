@@ -1,0 +1,137 @@
+---
+import config from '../../site.config.mjs';
+import Forms from '../components/Forms.astro';
+import Hero from '../components/Hero.astro';
+import Photo from '../components/Photo.astro';
+import Page from '../layouts/Page.astro';
+
+const list = (files: Record<string, any>) => Object.entries(files).sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true })).map(([path, m]) => ({ path, image: m.default }));
+const gallery = list(import.meta.glob('../photos/gallery/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG}', { eager: true }));
+const portrait = list(import.meta.glob('../photos/about/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG}', { eager: true }))[0];
+
+const id = `${config.domain}/#business`;
+const area = config.areas.map((name) => ({ '@type': 'AdministrativeArea', name: `${name}, ${config.city}` }));
+const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'HomeAndConstructionBusiness',
+      '@id': id,
+      name: config.name,
+      description: config.seo.description,
+      url: `${config.domain}/`,
+      image: `${config.domain}/og.png`,
+      telephone: config.phone,
+      email: config.email,
+      address: { '@type': 'PostalAddress', addressLocality: config.city, addressRegion: config.state, addressCountry: 'US' },
+      areaServed: area,
+      openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: config.booking.weekdays.map((d) => dayNames[d]), opens: config.hours.opens, closes: config.hours.closes },
+    },
+    ...config.services.map((name) => ({
+      '@type': 'Service',
+      name: /assembly/i.test(name) ? name : `Assembly of ${name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}`,
+      serviceType: 'Furniture assembly',
+      provider: { '@id': id },
+      areaServed: area,
+    })),
+  ],
+};
+---
+
+<Page title={config.seo.title} description={config.seo.description} schema={schema}>
+  <main>
+    <Hero />
+
+    <section class="py-section" id="services">
+      <div class="wrap split">
+        <div>
+          <h2>What {config.owner} assembles</h2>
+          <p class="lead">Mostly IKEA, and any other flat-pack with instructions.</p>
+        </div>
+        <ul class="grid gap-[18px] font-display text-[clamp(1.45rem,2.5vw,2rem)] leading-[1.2] font-extrabold tracking-[-0.025em]">
+          {config.services.map((s) => <li>{s}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="bg-mist py-section" id="pricing">
+      <div class="wrap split">
+        <h2>Every quote is free</h2>
+        <div>
+          <p class="max-w-[44ch] text-xl/[1.6]">The price depends on the furniture, so send the list first. There's nothing to pay for a quote.</p>
+          <a class="btn btn-dark mt-[30px]" href="#quote">Get a free quote</a>
+        </div>
+      </div>
+    </section>
+
+    {gallery.length > 0 && (
+      <section class="pt-section" id="photos">
+        <div class="wrap">
+          <h2>Recent work</h2>
+          <div class="mt-11 grid grid-cols-2 gap-4 md:grid-cols-[1.6fr_1fr_1fr]">
+            {gallery.map((p, i) => (
+              <Photo {...p} class={i === 0 ? 'col-span-2 h-60 md:col-span-1 md:h-[340px]' : 'h-[170px] md:h-[340px]'} sizes={i === 0 ? '(min-width: 821px) 480px, 100vw' : '(min-width: 821px) 300px, 50vw'} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="py-section" id="about">
+      <div class="wrap split items-center!">
+        {portrait && <Photo {...portrait} class="h-[300px] w-full max-w-[250px] md:h-[380px] md:max-w-[320px]" sizes="320px" />}
+        <div>
+          <h2>You deal with {config.owner}, start to finish</h2>
+          <p class="lead">{config.owner} works independently. The person who answers your call is the person who builds your furniture.</p>
+        </div>
+      </div>
+    </section>
+
+    {config.reviews.length > 0 && (
+      <section class="pb-section" id="reviews">
+        <div class="wrap">
+          <h2>What clients say</h2>
+          <ul class="mt-11 grid gap-10 md:grid-cols-2">
+            {config.reviews.map((r: any) => (
+              <li><blockquote class="text-xl/[1.6]">{r.text}</blockquote><p class="mt-3 text-soft">{r.name}{r.source && `, ${r.source}`}</p></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    <section class="bg-mist py-section" id="faq">
+      <div class="wrap split">
+        <div>
+          <h2>Good to know</h2>
+          <p class="lead">Service area: {new Intl.ListFormat('en-US').format(config.areas).replace(', and', ' and')}, {config.city}.<br />{config.hours.text}.</p>
+        </div>
+        <div>
+          {config.faq.map(({ q, a }) => (
+            <details class="group border-b border-line">
+              <summary class="flex cursor-pointer list-none justify-between gap-5 py-[22px] font-semibold [&::-webkit-details-marker]:hidden">
+                {q}
+                <svg class="mt-1 shrink-0" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14" /><path class="group-open:hidden" d="M12 5v14" /></svg>
+              </summary>
+              <p class="max-w-[54ch] pb-6 text-soft">{a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <Forms />
+  </main>
+
+  <nav class="fixed inset-x-0 bottom-0 z-9 grid grid-cols-4 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] md:hidden" aria-label="Quick contact">
+    {[
+      ['Call', `tel:${config.phone}`],
+      ['Text', `sms:${config.phone}`],
+      ['WhatsApp', `https://wa.me/${config.whatsapp.replace(/\D/g, '')}`],
+      ['Book', '#book'],
+    ].map(([label, href], i) => (
+      <a class:list={['grid min-h-[60px] place-items-center text-base font-semibold no-underline', i === 0 ? 'bg-tomato text-[#1d0b05]' : 'text-spruce']} href={href}>{label}</a>
+    ))}
+  </nav>
+</Page>

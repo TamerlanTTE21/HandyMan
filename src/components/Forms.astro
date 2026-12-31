@@ -1,0 +1,87 @@
+---
+import config from '../../site.config.mjs';
+import { prettyPhone } from '../../shared/phone.mjs';
+import Contact from './Contact.astro';
+const phone = prettyPhone(config.phone);
+---
+
+<section class="py-section" id="quote">
+  <div class="wrap split">
+    <div>
+      <h2>Get a free quote</h2>
+      <p class="lead">Leave your number and {config.owner} will get back to you.</p>
+    </div>
+    <form class="relative grid gap-[22px]" id="quote-form" method="post" action="/api/quote" enctype="multipart/form-data" data-phone={phone} data-owner={config.owner} novalidate>
+      <noscript><p class="status">This form needs JavaScript. Please call {phone} instead.</p></noscript>
+      <Contact prefix="quote" />
+      <div>
+        <label class="block font-semibold" for="quote-details">What do you need assembled? <small class="text-base font-normal text-soft">(optional)</small></label>
+        <textarea class="field" id="quote-details" name="details" rows="2" maxlength="2000" aria-describedby="quote-details-error"></textarea>
+        <p class="error" id="quote-details-error"></p>
+      </div>
+      <div>
+        <div class="flex flex-wrap items-center gap-4">
+          <input class="peer absolute size-px opacity-0" id="quote-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="quote-photo-name quote-photo-error" />
+          <label class="cursor-pointer rounded-lg border-[1.5px] border-edge bg-white px-5 py-3 font-semibold peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-tomato" for="quote-photo">Add a photo <small class="text-base font-normal text-soft">(optional)</small></label>
+          <span class="text-soft wrap-anywhere empty:hidden" id="quote-photo-name"></span>
+          <button class="min-h-11 underline underline-offset-4" id="quote-photo-remove" type="button" hidden>Remove photo</button>
+        </div>
+        <p class="error" id="quote-photo-error"></p>
+      </div>
+      <button class="btn btn-main w-full md:w-auto md:justify-self-start" type="submit">Send request</button>
+      <p class="status" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section class="bg-mist py-section" id="book">
+  <div class="wrap split">
+    <div>
+      <h2>Book a date</h2>
+      <p class="lead">Choose an open day and time. {config.owner} will call you to confirm it.</p>
+    </div>
+    <form class="relative grid gap-[22px]" id="booking-form" method="post" action="/api/booking" novalidate>
+      <noscript><p class="status">Online booking needs JavaScript. Please call {phone} instead.</p></noscript>
+      <p class="status failed" id="calendar-problem" hidden>The calendar could not be loaded. Please call <a href={`tel:${config.phone}`}>{phone}</a> to choose a time.</p>
+      <div class="grid gap-[22px]" id="calendar">
+        <div>
+          <div class="flex items-center justify-between">
+            <h3 id="month" aria-live="polite">&nbsp;</h3>
+            <div class="flex gap-2">
+              {[['month-back', 'Previous month', 'M15 5l-7 7 7 7'], ['month-next', 'Next month', 'M9 5l7 7-7 7']].map(([id, label, path]) => (
+                <button class="grid size-11 place-items-center rounded-lg border-[1.5px] border-[#9db0a6] bg-white disabled:cursor-default disabled:opacity-35" id={id} type="button" aria-label={label} disabled>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={path} /></svg>
+                </button>
+              ))}
+            </div>
+          </div>
+          <div class="mt-4 grid grid-cols-7 text-center text-base text-soft" aria-hidden="true">
+            {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((d) => <span>{d}</span>)}
+          </div>
+          <div class="days" id="days" role="group" aria-labelledby="month"></div>
+        </div>
+        <div>
+          <h3 id="picked" aria-live="polite">Choose a day</h3>
+          <div class="mt-4 mb-2.5 flex min-h-12 flex-wrap gap-2.5" id="times" role="group" aria-labelledby="picked"></div>
+          <p class="text-base text-soft">Crossed-out times are taken.</p>
+          <p class="error" id="booking-time-error" role="alert"></p>
+        </div>
+      </div>
+      <div class="grid gap-x-4 gap-y-[22px] md:grid-cols-2"><Contact prefix="booking" /></div>
+      <button class="btn btn-main w-full md:w-auto md:justify-self-start" id="booking-send" type="submit">Request this time</button>
+      <p class="status" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<style is:global>
+  .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); min-height: 288px; align-content: start; }
+  .day { width: 48px; max-width: 100%; height: 48px; margin: auto; border-radius: 50%; font-weight: 500; }
+  .day:hover:enabled { background: #dfe8e3; }
+  .time { min-height: 48px; padding: 0 18px; border: 1.5px solid #9db0a6; border-radius: 8px; background: #fff; font-weight: 500; }
+  .day:disabled, .time:disabled { color: var(--color-faint); text-decoration: line-through; cursor: default; }
+  .time:disabled { border-color: var(--color-line); background: none; }
+</style>
+<script>
+  import '../scripts/forms.js';
+</script>

@@ -1,7 +1,11 @@
 # dependencies and build output
 node_modules/
 dist/
+dist-*/
 .astro/
+
+# customer data: database and uploaded photos
+/data/
 
 # secrets and local settings
 .env

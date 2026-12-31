@@ -1,0 +1,12 @@
+---
+import config from '../../site.config.mjs';
+import Page from '../layouts/Page.astro';
+---
+
+<Page title={`Page not found | ${config.name}`} description="This page does not exist." path="/404" hide>
+  <main class="wrap py-32">
+    <h1 class="text-h2!">This page doesn't exist</h1>
+    <p class="lead">The address may be mistyped.</p>
+    <a class="btn btn-dark mt-8" href="/">Go to the home page</a>
+  </main>
+</Page>

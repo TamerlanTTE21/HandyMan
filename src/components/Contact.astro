@@ -1,0 +1,21 @@
+---
+// Name, phone and the hidden trap field, shared by both forms.
+const { prefix } = Astro.props;
+---
+
+<div>
+  <label class="block font-semibold" for={`${prefix}-name`}>Name</label>
+  <input class="field" id={`${prefix}-name`} name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby={`${prefix}-name-error`} />
+  <p class="error" id={`${prefix}-name-error`}></p>
+</div>
+<div>
+  <label class="block font-semibold" for={`${prefix}-phone`}>Phone</label>
+  <div class="phone">
+    <span aria-hidden="true">+1</span>
+    <input id={`${prefix}-phone`} name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(___) ___-____" required aria-describedby={`${prefix}-phone-error`} />
+  </div>
+  <p class="error" id={`${prefix}-phone-error`}></p>
+</div>
+<div class="absolute -left-[9999px]" aria-hidden="true">
+  <label>Leave this empty<input name="company" type="text" tabindex="-1" autocomplete="off" /></label>
+</div>

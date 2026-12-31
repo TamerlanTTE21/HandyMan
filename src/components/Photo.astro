@@ -1,0 +1,15 @@
+---
+// A photo from src/photos. The file name becomes its description:
+// white-wardrobe-with-mirror.jpg is read out as "White wardrobe with mirror".
+import { Image } from 'astro:assets';
+const { path, image, sizes, class: extra = '' } = Astro.props;
+const file = path.split('/').pop().replace(/\.\w+$/, '');
+const sample = file.startsWith('sample');
+const words = file.replace(/^\d+[-_ ]*/, '').replace(/[-_]+/g, ' ').trim();
+const alt = sample ? 'Sample photo, to be replaced' : words.charAt(0).toUpperCase() + words.slice(1);
+---
+
+<figure class:list={['relative overflow-hidden rounded-lg bg-photo', extra]}>
+  <Image src={image} alt={alt} widths={[400, 700, 1100]} sizes={sizes} format="webp" quality={72} loading="lazy" class="size-full object-cover" />
+  {sample && <figcaption class="absolute bottom-4 left-[18px] font-medium text-[#2c4a3f]" aria-hidden="true">Sample photo</figcaption>}
+</figure>
